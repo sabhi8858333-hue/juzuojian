@@ -1,0 +1,349 @@
+/**
+ * 移动端可读性修复。
+ *
+ * 为什么单独一个文件：
+ *   2026-12-16 用户反馈「手机版密密麻麻的字全挤在一起，看起来很难受」。
+ *   实测根因：app.css 里 12px 用了 57 次、11px 用 38 次、10px 用 9 次、9px 用 2 次
+ *   ——合计 106 处小于 13px。手机上这些字根本看不清。
+ *   断点还碎片化成 20 个（760/860/700/480/640/900/1180…），规则互相覆盖。
+ *
+ * 策略：不改 app.css（2682 行，改动风险大），用本文件在移动端覆盖。
+ *   桌面端一行不受影响。
+ *
+ * 三条硬规则：
+ *   1. 正文不小于 14px，辅助文字不小于 13px，标签不小于 12px
+ *   2. 触摸目标不小于 44×44px（手指按不准小按钮）
+ *   3. 卡片之间留够空白——「挤」的根源是间距不够，不是字太大
+ */
+
+/* ═══════════ 移动端统一断点 ═══════════ */
+@media (max-width: 768px) {
+
+  /* ---------- 基础排版 ---------- */
+  body {
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* 所有 13px 以下的字号统一抬到可读下限 */
+  .small,
+  .card-sub,
+  .field-hint,
+  .field-label,
+  .mat-src,
+  .mat-why,
+  .topbar-sub,
+  .empty-d,
+  .foot-note,
+  .brand-sub {
+    font-size: 13px !important;
+    line-height: 1.65;
+  }
+
+  /* 正文类 */
+  .card-t,
+  .mat-name,
+  .mat-body,
+  p,
+  li,
+  td,
+  th {
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  /* 标签类可以小一点，但不低于 12px */
+  .tag,
+  .badge,
+  .cat-dot + span {
+    font-size: 12px !important;
+  }
+
+  /* ---------- 间距：挤的根源是留白不够 ---------- */
+  .card {
+    padding: 16px 16px !important;
+    margin-bottom: 14px !important;
+    border-radius: 12px;
+  }
+
+  .card-b {
+    padding: 14px 16px !important;
+  }
+
+  .card-h {
+    padding: 14px 16px 10px !important;
+    gap: 8px;
+  }
+
+  .field {
+    margin-bottom: 16px !important;
+  }
+
+  .row,
+  .row-between {
+    gap: 10px;
+  }
+
+  /* 列表项之间留白 */
+  .mat-card,
+  .recipe-card,
+  .preset-card,
+  .minpai-card {
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* ---------- 触摸目标：手指按不准小按钮 ---------- */
+  .btn,
+  button,
+  .tab,
+  .seg-btn,
+  .sidebar .nav-item,
+  a.btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .topbar {
+    height: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 60px;
+    padding: 8px 14px 10px !important;
+    align-items: center;
+  }
+  .topbar-l {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .topbar-sub {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    max-width: 52vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tabbar {
+    height: auto !important;
+    min-height: calc(58px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  .tabbar .tabbar-item {
+    min-height: 54px;
+    padding: 6px 2px 6px;
+    font-size: 11.5px;
+    line-height: 1.2;
+    color: var(--ink-2);
+    background: transparent;
+  }
+  .tabbar .tabbar-item.active {
+    color: var(--accent);
+    background: rgba(178, 67, 45, .08);
+    border-top-color: var(--accent);
+    font-weight: 600;
+  }
+  .tabbar .tabbar-item.active::after {
+    display: none;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  /* 单选复选框加大点击区 */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    vertical-align: -4px;
+  }
+
+  label.small {
+    display: block;
+    padding: 8px 0;
+    line-height: 1.6;
+  }
+
+  /* ---------- 表单 ---------- */
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px !important; /* iOS 输入框小于 16px 会自动放大页面 */
+    padding: 12px 14px;
+    border-radius: 10px;
+    min-height: 46px;
+  }
+
+  .textarea {
+    line-height: 1.75;
+    min-height: 120px;
+  }
+
+  /* ---------- 网格改单列 ---------- */
+  .mat-grid,
+  .recipe-grid,
+  .card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* ---------- 标签页：可横向滚动，不折行挤成一团 ---------- */
+  .tabs,
+  .seg {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .tabs::-webkit-scrollbar,
+  .seg::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab,
+  .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* ---------- 表格：横向滚动，不压缩列宽 ---------- */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    font-size: 13.5px;
+  }
+
+  table th,
+  table td {
+    padding: 10px 12px;
+  }
+
+  /* ---------- 提示块 ---------- */
+  .notice,
+  .empty {
+    padding: 16px !important;
+    font-size: 14px;
+    line-height: 1.75;
+    border-radius: 10px;
+  }
+
+  .empty-t {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .empty-d {
+    font-size: 14px;
+  }
+
+  /* ---------- 弹窗 ---------- */
+  .modal,
+  .modal-box {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    max-height: 86vh !important;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+
+  /* ---------- 侧边栏：手机上不该占满屏 ---------- */
+  .sidebar {
+    width: 260px;
+  }
+
+  /* ---------- 内容区留出底部安全区 ---------- */
+  #view,
+  main {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ---------- 长链接与长文本不撑破容器 ---------- */
+  a,
+  .mat-body,
+  .mat-why,
+  td {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- 详情折叠块 ---------- */
+  details {
+    margin-bottom: 12px;
+  }
+
+  summary {
+    padding: 10px 0;
+    font-size: 14.5px;
+  }
+
+  /* ---------- 徽标与计数 ---------- */
+  .badge {
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+}
+
+/* ═══════════ 小屏手机再收一档 ═══════════ */
+@media (max-width: 390px) {
+  body { font-size: 14.5px; }
+
+  .card { padding: 14px !important; }
+  .card-b { padding: 12px 14px !important; }
+
+  .btn { padding: 10px 13px; }
+}
+
+/* ═══════════ 横屏手机：高度不够时压缩纵向间距 ═══════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .card { padding: 12px !important; margin-bottom: 10px !important; }
+  .field { margin-bottom: 10px !important; }
+}
+
+/* ═══════════ 平板：两列而不是单列 ═══════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .mat-grid,
+  .recipe-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ═══════════ 打印：作业要打印出来交 ═══════════ */
+@media print {
+  .sidebar,
+  .topbar,
+  .btn,
+  .tabs,
+  .seg,
+  .ai-boundary-banner {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000;
+    background: #fff;
+  }
+
+  .card {
+    border: none;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+}

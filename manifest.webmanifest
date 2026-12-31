@@ -1,0 +1,105 @@
+{
+  "id": "./",
+  "name": "剧作间·本地剧本工作台",
+  "short_name": "剧作间",
+  "description": "面向影视编导的 AI 剧本创作工作台：本地优先、离线可用、人机协同。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#16283E",
+  "theme_color": "#16283E",
+  "categories": [
+    "productivity",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/desktop-home.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "首页：今天写点什么"
+    },
+    {
+      "src": "assets/screenshots/desktop-read.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "精读批注：四层拆解"
+    },
+    {
+      "src": "assets/screenshots/desktop-shots.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "分镜表：九列镜头表"
+    },
+    {
+      "src": "assets/screenshots/mobile-home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "手机上的首页"
+    },
+    {
+      "src": "assets/screenshots/mobile-shots.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "手机上一镜一卡"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "首页总览",
+      "url": "./#/home"
+    },
+    {
+      "name": "学习素材",
+      "url": "./#/learn"
+    },
+    {
+      "name": "创作工坊",
+      "url": "./#/create"
+    },
+    {
+      "name": "教师端",
+      "url": "./#/teacher"
+    },
+    {
+      "name": "AI 使用声明",
+      "url": "./#/declare"
+    },
+    {
+      "name": "意见反馈",
+      "url": "./#/feedback"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>剧作间 · 编导创作实践工作台</title>
+<meta name="theme-color" content="#16283E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="剧作间">
+<meta name="description" content="给影视编导学生的实践工作台：查福建题材、写大纲和场次、拆镜头、列拍摄清单；数据只存在本机，AI 只给建议。">
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/minpai.css">
+<link rel="stylesheet" href="styles/mintai.css">
+<link rel="stylesheet" href="styles/mobile.css">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316283E'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23faf7f2' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!--
+  入口守卫：直接双击 index.html 时，协议是 file://，浏览器会拒绝加载 ES Module，
+  页面会停在一个空壳上。这段是普通脚本（不是 module），能照常执行，
+  所以用它先把话说清楚，而不是让用户对着空白页猜。
+-->
+<script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.innerHTML = [
+      '<div class="file-guard">',
+      '  <div class="fg-mark">剧</div>',
+      '  <h1>还差一步：请用「启动.bat」打开</h1>',
+      '  <p class="fg-lead">你是直接双击 <code>index.html</code> 打开的。浏览器出于安全限制，',
+      '     会拒绝加载程序脚本，所以这一页看起来是空的、点什么都没有反应。</p>',
+      '  <div class="fg-steps">',
+      '    <div class="fg-step"><span>1</span><div>回到 <b>剧本生成</b> 文件夹</div></div>',
+      '    <div class="fg-step"><span>2</span><div>双击 <b>启动.bat</b>（会出现一个黑色窗口，别关它）</div></div>',
+      '    <div class="fg-step"><span>3</span><div>浏览器会自动打开 <b>http://127.0.0.1:4173/</b>，那才是能用的界面</div></div>',
+      '  </div>',
+      '  <p class="fg-note">双击「启动.bat」如果一闪而过或提示找不到 node，说明这台电脑还没装 Node.js，',
+      '     去 nodejs.org 装一次就好。数据存在浏览器里，换端口或换浏览器都会看不到，记得固定用 启动.bat。</p>',
+      '</div>'
+    ].join('');
+  });
+})();
+</script>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">剧</div>
+      <div class="brand-text">
+        <div class="brand-name">剧作间</div>
+        <div class="brand-sub">编导专业实践工具 · 福建题材与过程记录</div>
+      </div>
+    </div>
+
+        <nav class="nav" id="nav">
+      <div class="nav-group">
+        <div class="nav-group-t">学习</div>
+      <a class="nav-item" href="#/home" data-route="home">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.6 10 3l7 5.6V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+        <span>首页总览</span>
+      </a>
+      <a class="nav-item" href="#/learn" data-route="learn">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.6 7.2L10 3.6l7.4 3.6-7.4 3.6z"/><path d="M5.4 9v4.2c0 1.2 2.1 2.2 4.6 2.2s4.6-1 4.6-2.2V9"/><path d="M17.4 7.2v4.6"/></svg>
+        <span>学习素材</span>
+      </a>
+      <a class="nav-item" href="#/create" data-route="create">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.4h8.4l3.2 3.2v8H4z"/><path d="M7 9h6M7 12h6M7 15h3.5"/></svg>
+        <span>创作工坊</span>
+      </a>
+      <a class="nav-item" href="#/teacher" data-route="teacher">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M4 16.2c0-3.1 2.7-5 6-5s6 1.9 6 5"/></svg>
+        <span>教师端</span>
+      </a>
+      <a class="nav-item" href="#/declare" data-route="declare">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.6l6.2 2.4v4.6c0 3.7-2.5 6.6-6.2 7.8-3.7-1.2-6.2-4.1-6.2-7.8V5z"/><path d="M7.4 10.1l1.9 1.9 3.4-3.6"/></svg>
+        <span>AI 使用声明</span>
+      </a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-t">资料与系统</div>
+      <a class="nav-item" href="#/assets/library" data-route="assets">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3.2l7 3.8-7 3.8L3 7z"/><path d="M3 11.2l7 3.8 7-3.8"/></svg>
+        <span>素材</span>
+      </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="nav-item" href="#/mission" data-route="mission">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 5.6l1.2 3.2 3.2 1.2-3.2 1.2L10 14.4 8.8 11.2 5.6 10l3.2-1.2z"/></svg>
+        <span>我们的使命</span>
+      </a>
+      <a class="nav-item" href="#/feedback" data-route="feedback">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.2 4.6h13.6v9.2H9.4l-3.8 2.8v-2.8H3.2z"/><path d="M6.6 8h6.8M6.6 10.6h4.4"/></svg>
+        <span>意见反馈</span>
+      </a>
+      <a class="nav-item" href="#/settings" data-route="settings">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2.8"/><path d="M10 2.4v1.9M10 15.7v1.9M2.4 10h1.9M15.7 10h1.9M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3"/></svg>
+        <span>设置</span>
+      </a>
+      <div class="foot-note">数据只存在本机浏览器</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-l">
+        <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
+        <div class="topbar-text">
+          <h1 class="topbar-title" id="topTitle">首页总览</h1>
+          <p class="topbar-sub" id="topSub"></p>
+        </div>
+      </div>
+      <div class="topbar-r">
+        <button class="help-btn" id="helpPill" title="使用说明" aria-label="使用说明">?</button>
+        <button class="pill" id="aiPill" title="点击进入设置">
+          <span class="dot"></span><span class="pill-text">检查中</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="view" id="view"></section>
+  </main>
+
+  <!-- 手机底部标签栏：窄屏时替掉侧栏，五个主入口一拇指可达。
+       桌面端整块隐藏（见 app.css 的 860 断点）。设置和反馈从顶栏 ☰ 进。 -->
+  <nav class="tabbar" id="tabbar" aria-label="主导航">
+    <a class="tabbar-item nav-item" href="#/home" data-route="home">
+      <svg class="tabbar-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8.6 10 3l7 5.6V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="tabbar-item nav-item" href="#/learn" data-route="learn">
+      <svg class="tabbar-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.6 7.2L10 3.6l7.4 3.6-7.4 3.6z"/><path d="M5.4 9v4.2c0 1.2 2.1 2.2 4.6 2.2s4.6-1 4.6-2.2V9"/></svg>
+      <span>学习</span>
+    </a>
+    <a class="tabbar-item nav-item" href="#/create" data-route="create">
+      <svg class="tabbar-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.4h8.4l3.2 3.2v8H4z"/><path d="M7 9h6M7 12h6"/></svg>
+      <span>创作</span>
+    </a>
+    <a class="tabbar-item nav-item" href="#/teacher" data-route="teacher">
+      <svg class="tabbar-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3"/><path d="M4 16.2c0-3.1 2.7-5 6-5s6 1.9 6 5"/></svg>
+      <span>教师</span>
+    </a>
+    <a class="tabbar-item nav-item" href="#/assets/library" data-route="assets">
+      <svg class="tabbar-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 3.2l7 3.8-7 3.8L3 7z"/><path d="M3 11.2l7 3.8 7-3.8"/></svg>
+      <span>素材</span>
+    </a>
+  </nav>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="modal-root" id="modalRoot"></div>
+
+<script src="js/vendor/workbuddy-cloud.js"></script>
+<script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>

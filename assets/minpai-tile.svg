@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- 闽南花砖纹样：菱形格 + 四瓣花。只做底纹，不承载语义 -->
+  <g fill="none" stroke="#c7a35a" stroke-opacity="0.22" stroke-width="1">
+    <path d="M48 2 L94 48 L48 94 L2 48 Z"/>
+    <path d="M48 20 L76 48 L48 76 L20 48 Z"/>
+    <circle cx="48" cy="48" r="15"/>
+  </g>
+  <g fill="#b2432d" fill-opacity="0.3">
+    <path d="M48 31c4.5 6.5 9 11 15.5 15.5C57 51 52.5 55.5 48 62c-4.5-6.5-9-11-15.5-15.5C39 42 43.5 37.5 48 31z"/>
+    <circle cx="48" cy="48" r="3.2" fill="#c7a35a" fill-opacity="0.45"/>
+  </g>
+</svg>

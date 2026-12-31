@@ -1,0 +1,501 @@
+/**
+ * 闽派主题 —— 把福建地域文化做进视觉。
+ *
+ * 不是加图片，是用颜色和纹样说话：
+ *   - 朱砂红（闽南红砖、戏台楹联、莆仙戏旦角头饰）
+ *   - 茶褐（武夷岩茶、漆器）
+ *   - 海青（泉州港、闽江）
+ *   - 回纹与窗棂（闽南建筑常见纹样，用 CSS 渐变画，不引图片）
+ *
+ * 纪律：
+ *   1. 只加视觉，不改功能与文案
+ *   2. 不引外部图片（离线也要能用）
+ *   3. 对比度必须够——装饰不能牺牲可读性
+ *   4. 桌面与移动端都生效，移动端装饰要收敛
+ */
+
+/* ═══════════ 配色：闽派四色 ═══════════ */
+:root {
+  /* 朱砂红系（主色，沿用既有 --accent 保持一致） */
+  --min-zhusha: #a8402c;      /* 朱砂 */
+  --min-zhusha-deep: #8b2f1d; /* 深朱 */
+  --min-zhusha-soft: #faeee9; /* 浅朱底 */
+
+  /* 茶褐系（武夷岩茶、脱胎漆器） */
+  --min-cha: #8a6a4a;
+  --min-cha-soft: #f5efe6;
+
+  /* 海青系（闽江、泉州港） */
+  --min-hai: #3a6b6b;
+  --min-hai-soft: #eaf2f1;
+
+  /* 闽南红砖 */
+  --min-hongzhuan: #b4533a;
+
+  /* 戏台金（戏服、匾额） */
+  --min-jin: #b08a3c;
+
+  /* 宣纸底 */
+  --min-xuan: #fbf8f3;
+}
+
+/* ═══════════ 页面底：宣纸质感 ═══════════ */
+body {
+  background-color: var(--min-xuan);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(168, 64, 44, .035) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(58, 107, 107, .03) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ═══════════ 侧边栏：闽南建筑意象 ═══════════ */
+/* 注意：这里不能写 position——app.css 的 .sidebar 基础规则已有 relative，
+ * 而本文件加载在 app.css 之后，再写一次会把窄屏媒体块里的
+ * 「position: fixed 抽屉」覆盖回 relative，手机端整页会被推下去一屏
+ * （mobile 套件「内容不被底栏压住」钉住的就是它，2026-12-16 修复） */
+.sidebar {
+  background-image:
+    linear-gradient(180deg, rgba(139, 47, 29, .92) 0%, rgba(120, 40, 24, .96) 100%);
+}
+
+/* 顶部回纹装饰带（闽南建筑檐口意象） */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--min-jin) 0 8px,
+    transparent 8px 12px,
+    var(--min-zhusha-deep) 12px 20px,
+    transparent 20px 24px
+  );
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* 侧边栏底部：海浪纹 */
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 28px;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 9px, rgba(176, 138, 60, .16) 10px 11px, transparent 12px);
+  background-size: 24px 14px;
+  pointer-events: none;
+}
+
+/* ═══════════ 品牌区：校训感 ═══════════ */
+.brand-name {
+  letter-spacing: .12em;
+}
+
+.brand-sub {
+  color: rgba(245, 239, 230, .72);
+  letter-spacing: .16em;
+}
+
+/* ═══════════ 卡片：窗棂边框感 ═══════════ */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(61, 50, 41, .04);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+
+.card:hover {
+  border-color: #dcc7b8;
+  box-shadow: 0 3px 12px rgba(139, 47, 29, .07);
+}
+
+/* 卡片标题左侧：朱砂竖线（楹联意象） */
+.card-t {
+  position: relative;
+  padding-left: 11px;
+}
+
+.card-t::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 15px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--min-zhusha) 0%, var(--min-zhusha-deep) 100%);
+}
+
+/* ═══════════ 按钮：朱砂主色 ═══════════ */
+.btn-primary,
+.btn.primary {
+  background: linear-gradient(180deg, var(--min-zhusha) 0%, var(--min-zhusha-deep) 100%);
+  border-color: var(--min-zhusha-deep);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(139, 47, 29, .22);
+}
+
+.btn-primary:hover,
+.btn.primary:hover {
+  background: linear-gradient(180deg, #b54630 0%, #96331f 100%);
+  box-shadow: 0 2px 8px rgba(139, 47, 29, .28);
+}
+
+/* 次要按钮：茶褐描边 */
+.btn:not(.btn-primary):not(.primary):not(.btn-ghost):not(.danger) {
+  border-color: #d9c9b8;
+  color: var(--ink-2);
+}
+
+.btn:not(.btn-primary):not(.primary):not(.btn-ghost):not(.danger):hover {
+  border-color: var(--min-cha);
+  color: var(--min-zhusha-deep);
+  background: var(--min-cha-soft);
+}
+
+/* ═══════════ 标签：按题材分色 ═══════════ */
+.tag {
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+/* 闽台精神 → 海青 */
+.tag[data-theme="mintai"],
+.tag.minpai-mintai {
+  background: var(--min-hai-soft);
+  color: var(--min-hai);
+}
+
+/* 非遗传统 → 朱砂 */
+.tag[data-theme="feiyi"],
+.tag.minpai-feiyi {
+  background: var(--min-zhusha-soft);
+  color: var(--min-zhusha-deep);
+}
+
+/* 红色文化 → 深朱 */
+.tag[data-theme="red"],
+.tag.minpai-red {
+  background: #fbe9e7;
+  color: #a02c1c;
+}
+
+/* 科技创新 → 茶褐 */
+.tag[data-theme="tech"],
+.tag.minpai-tech {
+  background: var(--min-cha-soft);
+  color: var(--min-cha);
+}
+
+/* 比赛赛事 → 戏台金 */
+.tag[data-theme="contest"],
+.tag.minpai-contest {
+  background: #fbf3e2;
+  color: #8a6a1f;
+}
+
+/* ═══════════ 顶栏：细金线 ═══════════ */
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.topbar-title {
+  color: var(--ink);
+  letter-spacing: .06em;
+}
+
+/* ═══════════ 素材卡片：戏曲脸谱配色点 ═══════════ */
+.mat-card {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+.mat-card:hover {
+  transform: translateY(-1px);
+  border-color: #dcc7b8;
+  box-shadow: 0 4px 14px rgba(139, 47, 29, .08);
+}
+
+/* 卡片底部：细回纹 */
+.mat-card::after {
+  content: '';
+  position: absolute;
+  left: 14px; right: 14px; bottom: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 6px,
+    transparent 6px 10px
+  );
+  opacity: .6;
+  pointer-events: none;
+}
+
+.mat-card { position: relative; }
+
+/* ═══════════ 闽派素材：出处条 ═══════════ */
+.minpai-card .mat-src {
+  border-left: 2px solid var(--min-zhusha);
+  padding-left: 8px;
+  margin: 6px 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* 待核标记 */
+.minpai-card .tag[style*="warn"] {
+  background: #fff8e6;
+  border: 1px solid #e8d49a;
+}
+
+/* ═══════════ 提示块：三类语义色 ═══════════ */
+.notice.info {
+  background: var(--min-hai-soft);
+  border-left: 3px solid var(--min-hai);
+  color: #2c5454;
+}
+
+.notice.warn {
+  background: #fff8e6;
+  border-left: 3px solid var(--min-jin);
+  color: #6b5216;
+}
+
+.notice.error {
+  background: #fdeeee;
+  border-left: 3px solid var(--min-zhusha);
+  color: #8a2a1a;
+}
+
+/* ═══════════ 空状态：留白 + 引导 ═══════════ */
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-t {
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: .04em;
+}
+
+.empty-d {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* ═══════════ 表单聚焦：朱砂环 ═══════════ */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
+}
+
+/* ═══════════ 滚动条：细茶褐 ═══════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--min-cha-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d3c3b0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--min-cha);
+}
+
+/* ═══════════ 选中文字 ═══════════ */
+::selection {
+  background: var(--accent-ring);
+  color: var(--min-zhusha-deep);
+}
+
+/* ═══════════ 移动端：装饰收敛，别抢内容 ═══════════ */
+@media (max-width: 768px) {
+  /* 手机上关掉复杂纹样，只留配色 */
+  .sidebar::before,
+  .sidebar::after,
+  .mat-card::after {
+    display: none;
+  }
+
+  body {
+    background-image: none;
+    background-color: var(--min-xuan);
+  }
+
+  .card-t::before {
+    height: 13px;
+  }
+}
+
+/* ═══════════ 不做深色模式 ═══════════
+ * 2026-12-16 事故：这里原本有一段深色模式适配，只把背景改黑、没改文字颜色，
+ * 用户手机是深色系统时直接黑底黑字，完全看不见字。
+ *
+ * app.css 本来就是纯浅色设计（文字 --ink: #1d1a17 深色），没有深色模式。
+ * 这里不该画蛇添足。已整段删除。
+ *
+ * 如果将来真要做深色模式，必须同时改全部前景色（--ink / --ink-2 / --ink-3 /
+ * 各类 .notice / .tag / 链接色），并逐页验证对比度——不能只改背景。
+ */
+
+/* ═══════════ 减少动效偏好 ═══════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .mat-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ═══════════ 新手引导提示条（不遮挡内容）═══════════ */
+.page-guide {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #fffaf5 0%, var(--min-zhusha-soft) 100%);
+  border: 1px solid #ecd5c8;
+  border-left: 4px solid var(--min-zhusha);
+  border-radius: 10px;
+}
+
+.page-guide-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-guide-what {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.page-guide-next {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.page-guide-next b {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--min-zhusha);
+  border-radius: 6px;
+  letter-spacing: .06em;
+  vertical-align: 1px;
+}
+
+.page-guide-acts {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .page-guide {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .page-guide-what { font-size: 15.5px; }
+  .page-guide-next { font-size: 14.5px; }
+
+  .page-guide-acts {
+    width: 100%;
+  }
+
+  .page-guide-acts .btn {
+    flex: 1;
+  }
+}
+
+/* ═══════════ 侧边栏分组：学习 / 创作 ═══════════
+ * 2026-12-16 重组。原先 13 项平铺，教学相关的三项（作业中心/教学中心/AI 使用声明）
+ * 被放在底部 sidebar-foot——那是"创作工具的附属功能"的位置，与教育定位不符。
+ * 现在分成「学习」「创作」两组，教学三项提到主导航区顶部。
+ * 不删任何功能，只改位置与分组。
+ */
+.nav-group {
+  margin-bottom: 14px;
+}
+
+.nav-group-t {
+  padding: 0 12px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--ink-3, #8a857d);
+}
+
+.nav-group .nav-item {
+  margin-bottom: 2px;
+}
+
+/* 分组标题在移动端抽屉里也保留，但更紧凑 */
+@media (max-width: 768px) {
+  .nav-group { margin-bottom: 10px; }
+  .nav-group-t { font-size: 12.5px; padding: 0 14px 4px; }
+}
+
+
+/* ═══════════ 闽派视觉层（2026-12-22）：红砖 / 燕尾脊 / 海丝蓝 ═══════════
+   只改颜色与装饰，不改布局尺寸——不塞口号，只给可识别的地域符号。 */
+:root {
+  --mp-brick: #b5452f;   /* 闽南红砖 */
+  --mp-ridge: #8a2f22;   /* 燕尾脊深色 */
+  --mp-sea: #1e5a7a;     /* 海丝蓝 */
+}
+.topbar {
+  border-bottom: 2px solid var(--mp-brick);
+  background-image: linear-gradient(90deg, rgba(181, 69, 47, .07), rgba(30, 90, 122, .05));
+}
+.sidebar .brand-mark {
+  background: var(--mp-brick);
+  color: #fff;
+}
+/* 首页与成长台首卡：红砖—海丝蓝渐变底 + 细斜纹（燕尾脊屋脊的抽象） */
+.home-hero,
+#dQuiz {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(181, 69, 47, .05) 0 2px, transparent 2px 10px),
+    linear-gradient(120deg, rgba(181, 69, 47, .09), rgba(30, 90, 122, .07));
+  border-left: 3px solid var(--mp-brick);
+}
